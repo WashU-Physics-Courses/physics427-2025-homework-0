@@ -1,12 +1,12 @@
 # Physics 427 Homework 0
 
-__Due 11:59pm Thursday 8/29/2024__
+__Due 11:59pm Friday 8/29/2025__
 
-This homework is not graded and is designed to help you set up your computer environment and understand the homework submission process. It has an unusual deadline of Thursday 8/29 to force you go throuYgh this set up process before the first real homework is due.
+This homework is not graded and is designed to help you set up your computer environment and understand the homework submission process. It has an unusual deadline of Friday 8/29 to force you go through this set up process before the first real homework is due.
 
 ## 1. Setting Up a Developing Environment
 
-We want to set up a Linux development environment on your computer. This will be important since most of the tools we use live in the command line, and they are part of a software ecosystem. The instructions will depend on your operating system:
+We want to set up a Linux development environment on your computer. This will be important since most of the tools we use live in the command line, and they are part of the UNIX software ecosystem. The instructions will depend on your operating system:
 
 ### Windows
 
@@ -84,7 +84,7 @@ You need to "clone" this repository onto your own computer, and add your content
 git clone git@github.com:WashU-Physics-Courses/[your_assignment_repository]/
 ```
 
-`[your_assignment_repository]` will look like something similar to `physics-427-fall-2024-homework-0-[your_user_name]`. Setting up an SSH key is required, since GitHub has disabled the username and password login option. You will now have a directory with this name on your computer. It will only contain one file, `README.md`, which has the instructions you are reading now. In the following sections we will be creating more files, and submit them as the actual assignment.
+`[your_assignment_repository]` will look like something similar to `physics-427-fall-2025-homework-0-[your_user_name]`. Setting up an SSH key is required, since GitHub has disabled the username and password login option. You will now have a directory with this name on your computer. It will only contain one file, `README.md`, which has the instructions you are reading now. In the following sections we will be creating more files, and submit them as the actual assignment.
 
 ## 3. Setting Up C++ and Compile a Simple Program
 
@@ -98,23 +98,25 @@ First, install `gcc` using the package manager we discussed above. You can check
 g++ --version
 ```
 
-If the command prints something like `g++ (GCC) 12.2.1` or some other version, then you are ready to go. If not, go back to previous steps and figure out what you did wrong. __Note__: For MacOS, it comes with a special version of `g++` out of the box, so if you just call `g++` it will default to that version. To use the version you installed using `brew`, you need to call `g++-14` or `g++-13` depending on which version `brew` installed for you.
+If the command prints something like `g++ (GCC) 15.1.0` or some other version, then you are ready to go. If not, go back to previous steps and figure out what you did wrong. 
+
+__Note__: For MacOS, it comes with a special version of `g++` out of the box, so if you just call `g++` it will default to that version. To use the version you installed using `brew`, you need to call `g++-15` or `g++-14` depending on which version `brew` installed for you.
 
 Write the following snippet into a text file and save it as `hello_world.cpp`:
 
 ``` c++
-#include <iostream>
+#include <print>
 int main() {
-  std::cout << "Hello World" << std::endl;
+  std::print("Hello World\n");
   return 0;
 }
 ```
-In general, `std::cout` is the most common way to write output to the terminal. You can write multiple different things in a line as long as they are separated by the operator `<<`. `std::endl` will end the output line and start a new line (and flush the output buffer).
+In general, `std::print` is the easiest way to write output to the terminal. You can write multiple different things in the same `print` statement as by including `{}` as placeholders and appending the value you want in those placeholders as additional arguments, for example `std::print("{} {}\n", "Hello", "World")`.
 
-Now compile and run the code using the following command (again, use `g++-14` or `g++-13` if you are on Mac):
+Now compile and run the code using the following command (again, use `g++-15` or `g++-14` if you are on Mac):
 
 ``` sh
-g++ hello_world.cpp && ./a.out
+g++ -std=c++23 hello_world.cpp && ./a.out
 ```
 
 The first part of the command compiles the code and creates a binary executable file called `a.out`. The second part after `&&` runs the `a.out` program under the current directory. You should see "Hello World" printed on a new line in terminal.
@@ -122,7 +124,7 @@ The first part of the command compiles the code and creates a binary executable 
 `a.out` is the default executable output file from `g++`. You can change the name of the output file using the `-o` option. For example:
 
 ``` sh
-g++ -o hello_world hello_world.cpp && ./hello_world
+g++ -std=c++23 -o hello_world hello_world.cpp && ./hello_world
 ```
 
 
@@ -140,7 +142,7 @@ It will add this file to the so-called "staging area" for `git`. This is the are
 git commit -m "Added hello_world.cpp"
 ```
 
-Committing means making a permanent change to the repository that is recorded by `git`. `git` works by keeping track of a history of commits. Each commit has its own hash number, and you will have the ability to look at individual commits or revert to an older commit. The part after `-m` is called the commit message, which goes into the commit log to indicate what you did for this particular commit.
+Committing means making a permanent change to the repository that is recorded by `git`. `git` works by keeping track of a history of commits. Each commit has its own hash number, and you will have the ability to look at individual commits or revert to an older commit.  The part after `-m` is called the commit message, which goes into the commit log to indicate what you did for this particular commit. To access the entire commit history, you can use the `git log` command.
 
 Now `git` knows about the change (of adding the file `hello_world.cpp`) on your machine. In order to upload this commit to the internet, we need to "push" to a remote server, which is GitHub in this case. We need to run:
 
